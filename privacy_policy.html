@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EpicFiner - Privacy Policy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0F0F1E;
+            --bg-surface: #1A1A2E;
+            --bg-card: #242438;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B8B8C7;
+            --text-muted: #6B6B80;
+            --accent-purple: #6B4EFF;
+            --accent-cyan: #00D9FF;
+            --accent-gradient-start: #2B1C87;
+            --accent-gradient-end: #791BAC;
+            --warning: #FFB800;
+            --success: #00D48A;
+            --divider: #2E2E42;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Animated background */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.4;
+            pointer-events: none;
+            background: 
+                radial-gradient(ellipse 80% 50% at 20% -20%, rgba(107, 78, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 80% 100%, rgba(121, 27, 172, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse 40% 60% at 50% 50%, rgba(0, 217, 255, 0.05) 0%, transparent 70%);
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 0 50px;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .logo-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--accent-gradient-start), var(--accent-gradient-end));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(107, 78, 255, 0.35);
+        }
+
+        .logo-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 6vw, 52px);
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #fff 30%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header .subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto 24px;
+        }
+
+        .effective-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(107, 78, 255, 0.1);
+            border: 1px solid rgba(107, 78, 255, 0.25);
+            border-radius: 100px;
+            font-size: 14px;
+            color: var(--accent-purple);
+        }
+
+        .effective-date::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: var(--bg-surface);
+            border-radius: 24px;
+            padding: 32px;
+            margin-bottom: 48px;
+            border: 1px solid var(--divider);
+        }
+
+        .toc h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toc h2::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(to bottom, var(--accent-purple), var(--accent-cyan));
+            border-radius: 2px;
+        }
+
+        .toc-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            list-style: none;
+        }
+
+        .toc-list a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .toc-list a:hover {
+            background: rgba(107, 78, 255, 0.08);
+            color: var(--text-primary);
+            border-color: rgba(107, 78, 255, 0.2);
+            transform: translateX(4px);
+        }
+
+        .toc-list .num {
+            width: 28px;
+            height: 28px;
+            background: var(--bg-card);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-purple);
+            flex-shrink: 0;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 48px;
+        }
+
+        .section-card {
+            background: var(--bg-surface);
+            border-radius: 24px;
+            padding: 36px;
+            border: 1px solid var(--divider);
+            transition: border-color 0.3s ease;
+        }
+
+        .section-card:hover {
+            border-color: rgba(107, 78, 255, 0.2);
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .section-number {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent-gradient-start), var(--accent-gradient-end));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 28px 0 16px;
+            color: var(--text-primary);
+            padding-left: 16px;
+            border-left: 3px solid var(--accent-purple);
+        }
+
+        .section p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .section ul, .section ol {
+            color: var(--text-secondary);
+            margin: 16px 0;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .section li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 12px;
+        }
+
+        .section li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-purple);
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        /* Info boxes */
+        .info-box {
+            background: rgba(107, 78, 255, 0.08);
+            border: 1px solid rgba(107, 78, 255, 0.2);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin: 20px 0;
+        }
+
+        .info-box.warning {
+            background: rgba(255, 184, 0, 0.08);
+            border-color: rgba(255, 184, 0, 0.25);
+        }
+
+        .info-box.success {
+            background: rgba(0, 212, 138, 0.08);
+            border-color: rgba(0, 212, 138, 0.25);
+        }
+
+        .info-box-title {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+        }
+
+        .info-box p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* Data table */
+        .data-table {
+            width: 100%;
+            margin: 24px 0;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--divider);
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--divider);
+        }
+
+        .data-table th {
+            background: var(--bg-card);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-primary);
+        }
+
+        .data-table td {
+            background: rgba(255, 255, 255, 0.02);
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:hover td {
+            background: rgba(107, 78, 255, 0.04);
+        }
+
+        /* Tags */
+        .tag {
+            display: inline-flex;
+            padding: 4px 12px;
+            background: rgba(107, 78, 255, 0.15);
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--accent-purple);
+        }
+
+        .tag.cyan {
+            background: rgba(0, 217, 255, 0.15);
+            color: var(--accent-cyan);
+        }
+
+        .tag.warning {
+            background: rgba(255, 184, 0, 0.15);
+            color: var(--warning);
+        }
+
+        /* Contact Card */
+        .contact-card {
+            background: linear-gradient(135deg, rgba(43, 28, 135, 0.4) 0%, rgba(121, 27, 172, 0.4) 100%);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(107, 78, 255, 0.3);
+            margin-top: 48px;
+        }
+
+        .contact-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .contact-card p {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: var(--accent-purple);
+            color: white;
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 20px rgba(107, 78, 255, 0.35);
+        }
+
+        .contact-email:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(107, 78, 255, 0.45);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 48px 0 24px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .footer-divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-purple), var(--accent-cyan));
+            border-radius: 2px;
+            margin: 0 auto 24px;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .container {
+                padding: 24px 16px 60px;
+            }
+
+            .header {
+                padding: 40px 0 32px;
+            }
+
+            .section-card {
+                padding: 24px;
+                border-radius: 20px;
+            }
+
+            .section h2 {
+                font-size: 22px;
+            }
+
+            .toc {
+                padding: 24px;
+            }
+
+            .toc-list {
+                grid-template-columns: 1fr;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 12px 14px;
+                font-size: 13px;
+            }
+
+            .contact-card {
+                padding: 28px;
+            }
+        }
+
+        /* Smooth scroll offset for fixed headers if needed */
+        .section[id] {
+            scroll-margin-top: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="white"/>
+                    </svg>
+                </div>
+                <span class="logo-text">EpicFiner</span>
+            </div>
+            <h1>Privacy Policy</h1>
+            <p class="subtitle">Your privacy matters. Here's how we collect, use, and protect your information.</p>
+            <span class="effective-date">Effective: January 7, 2026</span>
+        </header>
+
+        <!-- Table of Contents -->
+        <nav class="toc">
+            <h2>Quick Navigation</h2>
+            <ul class="toc-list">
+                <li><a href="#introduction"><span class="num">1</span> Introduction</a></li>
+                <li><a href="#information-collected"><span class="num">2</span> Information We Collect</a></li>
+                <li><a href="#how-we-use"><span class="num">3</span> How We Use Information</a></li>
+                <li><a href="#data-storage"><span class="num">4</span> Data Storage & Security</a></li>
+                <li><a href="#third-parties"><span class="num">5</span> Third-Party Services</a></li>
+                <li><a href="#your-rights"><span class="num">6</span> Your Rights & Choices</a></li>
+                <li><a href="#data-retention"><span class="num">7</span> Data Retention</a></li>
+                <li><a href="#children"><span class="num">8</span> Children's Privacy</a></li>
+                <li><a href="#changes"><span class="num">9</span> Policy Updates</a></li>
+                <li><a href="#contact"><span class="num">10</span> Contact Us</a></li>
+            </ul>
+        </nav>
+
+        <!-- Section 1: Introduction -->
+        <section class="section" id="introduction">
+            <div class="section-card">
+                <h2><span class="section-number">1</span> Introduction</h2>
+                <p>Welcome to EpicFiner. We are committed to protecting your privacy and ensuring transparency about how we handle your personal information. This Privacy Policy explains our practices regarding the collection, use, and disclosure of your data when you use our mobile application.</p>
+                <p>EpicFiner is a personal development application that provides AI-powered face analysis and voice analysis features to help you track and improve your personal appearance metrics over time. By using our app, you agree to the collection and use of information in accordance with this policy.</p>
+                <div class="info-box success">
+                    <div class="info-box-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                        Our Commitment
+                    </div>
+                    <p>We do not sell your personal data. Your biometric data is processed securely and is never shared with advertisers or data brokers.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Information We Collect -->
+        <section class="section" id="information-collected">
+            <div class="section-card">
+                <h2><span class="section-number">2</span> Information We Collect</h2>
+                
+                <h3>Account Information</h3>
+                <p>When you create an account, we collect:</p>
+                <ul>
+                    <li><strong>Email address</strong> — Used for account identification and communication</li>
+                    <li><strong>Display name</strong> — Your chosen name for personalization</li>
+                    <li><strong>Profile photo URL</strong> — If provided through social sign-in</li>
+                    <li><strong>Phone number</strong> — If you choose phone authentication</li>
+                </ul>
+
+                <h3>Biometric & Analysis Data</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Data Type</th>
+                            <th>Purpose</th>
+                            <th>Storage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Facial Images</td>
+                            <td>AI-powered face analysis</td>
+                            <td><span class="tag warning">Temporary</span></td>
+                        </tr>
+                        <tr>
+                            <td>Face Analysis Scores</td>
+                            <td>Track progress over time</td>
+                            <td><span class="tag">Stored</span></td>
+                        </tr>
+                        <tr>
+                            <td>Voice Recordings</td>
+                            <td>Voice quality analysis</td>
+                            <td><span class="tag warning">Temporary</span></td>
+                        </tr>
+                        <tr>
+                            <td>Analysis Timestamps</td>
+                            <td>Daily tracking & statistics</td>
+                            <td><span class="tag">Stored</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <div class="info-box-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        Important Note on Images
+                    </div>
+                    <p>Your facial images are processed in real-time for analysis and are <strong>not permanently stored</strong> on our servers. Images are deleted immediately after analysis is complete. Only the resulting numerical scores and analysis text are retained.</p>
+                </div>
+
+                <h3>Usage Information</h3>
+                <ul>
+                    <li>Number of face scans performed (daily/monthly)</li>
+                    <li>Number of voice analyses performed</li>
+                    <li>Timestamps of analyses for daily limit tracking</li>
+                    <li>Subscription plan and expiration status</li>
+                    <li>App usage analytics (feature usage, session duration)</li>
+                </ul>
+
+                <h3>Device Information</h3>
+                <p>We automatically collect certain device information for app functionality and analytics:</p>
+                <ul>
+                    <li>Device type and operating system version</li>
+                    <li>App version</li>
+                    <li>Anonymous usage statistics via Firebase Analytics</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 3: How We Use Information -->
+        <section class="section" id="how-we-use">
+            <div class="section-card">
+                <h2><span class="section-number">3</span> How We Use Your Information</h2>
+                
+                <h3>Primary Purposes</h3>
+                <ul>
+                    <li><strong>Provide Analysis Services</strong> — Process your facial images and voice recordings to generate personalized analysis and scores</li>
+                    <li><strong>Track Your Progress</strong> — Store analysis results to show your improvement over time through daily statistics</li>
+                    <li><strong>Manage Your Account</strong> — Authenticate your identity and maintain your subscription status</li>
+                    <li><strong>Enforce Usage Limits</strong> — Track daily and monthly usage to apply plan-based limitations</li>
+                </ul>
+
+                <h3>Secondary Purposes</h3>
+                <ul>
+                    <li><strong>Improve Our Services</strong> — Analyze aggregate, anonymized usage patterns to enhance app features</li>
+                    <li><strong>Technical Support</strong> — Diagnose and fix technical issues when you reach out for help</li>
+                    <li><strong>Security</strong> — Detect and prevent fraudulent activity or abuse of our services</li>
+                    <li><strong>Communication</strong> — Send important updates about your account or service changes</li>
+                </ul>
+
+                <div class="info-box success">
+                    <div class="info-box-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        We Never
+                    </div>
+                    <p>Sell your personal data to third parties, use your biometric data for advertising purposes, or share your individual analysis results with anyone without your explicit consent.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Data Storage & Security -->
+        <section class="section" id="data-storage">
+            <div class="section-card">
+                <h2><span class="section-number">4</span> Data Storage & Security</h2>
+                
+                <h3>Infrastructure</h3>
+                <p>Your data is stored securely using Google Firebase infrastructure, which provides enterprise-grade security including:</p>
+                <ul>
+                    <li>Data encryption at rest and in transit (TLS 1.3)</li>
+                    <li>SOC 1, SOC 2, and SOC 3 compliance</li>
+                    <li>ISO 27001 certification</li>
+                    <li>Regular security audits and penetration testing</li>
+                </ul>
+
+                <h3>Security Measures</h3>
+                <ul>
+                    <li><strong>Authentication</strong> — Secure authentication via Firebase Auth with support for multi-factor authentication</li>
+                    <li><strong>Access Control</strong> — Strict Firestore security rules ensure users can only access their own data</li>
+                    <li><strong>API Security</strong> — All API communications are encrypted and authenticated</li>
+                    <li><strong>Image Processing</strong> — Facial images are processed in secure cloud functions and immediately discarded</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+                        Your Responsibility
+                    </div>
+                    <p>While we implement robust security measures, you are responsible for maintaining the security of your account credentials and device. We recommend using strong, unique passwords and keeping your device software updated.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Third-Party Services -->
+        <section class="section" id="third-parties">
+            <div class="section-card">
+                <h2><span class="section-number">5</span> Third-Party Services</h2>
+                <p>We use the following third-party services to provide our app functionality:</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Purpose</th>
+                            <th>Data Shared</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Google Firebase</strong></td>
+                            <td>Authentication, database, cloud functions, analytics</td>
+                            <td>Account data, usage data</td>
+                        </tr>
+                        <tr>
+                            <td><strong>OpenAI</strong></td>
+                            <td>AI-powered face analysis</td>
+                            <td>Facial images (temporary processing only)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Google Sign-In</strong></td>
+                            <td>Authentication option</td>
+                            <td>Email, name, profile photo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Apple Sign-In</strong></td>
+                            <td>Authentication option</td>
+                            <td>Email (optional), name</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>Each third-party service has its own privacy policy governing the use of your information:</p>
+                <ul>
+                    <li>Google Privacy Policy: <a href="https://policies.google.com/privacy" style="color: var(--accent-cyan);">policies.google.com/privacy</a></li>
+                    <li>OpenAI Privacy Policy: <a href="https://openai.com/privacy" style="color: var(--accent-cyan);">openai.com/privacy</a></li>
+                    <li>Apple Privacy Policy: <a href="https://www.apple.com/privacy" style="color: var(--accent-cyan);">apple.com/privacy</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 6: Your Rights & Choices -->
+        <section class="section" id="your-rights">
+            <div class="section-card">
+                <h2><span class="section-number">6</span> Your Rights & Choices</h2>
+                
+                <h3>Your Data Rights</h3>
+                <p>Depending on your jurisdiction, you may have the following rights:</p>
+                <ul>
+                    <li><strong>Access</strong> — Request a copy of your personal data we hold</li>
+                    <li><strong>Correction</strong> — Request correction of inaccurate personal data</li>
+                    <li><strong>Deletion</strong> — Request deletion of your personal data</li>
+                    <li><strong>Portability</strong> — Request your data in a machine-readable format</li>
+                    <li><strong>Objection</strong> — Object to certain processing of your data</li>
+                    <li><strong>Restriction</strong> — Request restriction of processing in certain circumstances</li>
+                </ul>
+
+                <h3>How to Exercise Your Rights</h3>
+                <ul>
+                    <li><strong>Account Deletion</strong> — You can delete your account directly from the app settings, or by contacting us</li>
+                    <li><strong>Data Export</strong> — Contact us to request an export of your data</li>
+                    <li><strong>Opt-Out</strong> — You can opt out of analytics by adjusting your device settings</li>
+                </ul>
+
+                <h3>Camera & Microphone Permissions</h3>
+                <p>EpicFiner requires camera access for face scanning and microphone access for voice analysis. These permissions are only used when you actively initiate a scan or recording. You can revoke these permissions at any time through your device settings, though this will disable the corresponding features.</p>
+            </div>
+        </section>
+
+        <!-- Section 7: Data Retention -->
+        <section class="section" id="data-retention">
+            <div class="section-card">
+                <h2><span class="section-number">7</span> Data Retention</h2>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Data Type</th>
+                            <th>Retention Period</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Account Information</td>
+                            <td>Until account deletion</td>
+                        </tr>
+                        <tr>
+                            <td>Facial Images</td>
+                            <td>Deleted immediately after analysis (not stored)</td>
+                        </tr>
+                        <tr>
+                            <td>Voice Recordings</td>
+                            <td>Deleted immediately after analysis (not stored)</td>
+                        </tr>
+                        <tr>
+                            <td>Analysis Results & Scores</td>
+                            <td>30 days rolling (configurable), or until account deletion</td>
+                        </tr>
+                        <tr>
+                            <td>Usage Statistics</td>
+                            <td>Until account deletion</td>
+                        </tr>
+                        <tr>
+                            <td>Analytics Data</td>
+                            <td>14 months (Firebase Analytics default)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>When you delete your account, we will delete or anonymize your personal data within 30 days, except where we are required to retain it for legal or legitimate business purposes.</p>
+            </div>
+        </section>
+
+        <!-- Section 8: Children's Privacy -->
+        <section class="section" id="children">
+            <div class="section-card">
+                <h2><span class="section-number">8</span> Children's Privacy</h2>
+                <p>EpicFiner is not intended for use by individuals under the age of 13 (or the minimum age required in your jurisdiction). We do not knowingly collect personal information from children.</p>
+                <p>If you are a parent or guardian and believe your child has provided us with personal information, please contact us immediately. If we become aware that we have collected personal data from a child without verification of parental consent, we will take steps to delete that information promptly.</p>
+            </div>
+        </section>
+
+        <!-- Section 9: Policy Updates -->
+        <section class="section" id="changes">
+            <div class="section-card">
+                <h2><span class="section-number">9</span> Changes to This Policy</h2>
+                <p>We may update this Privacy Policy from time to time to reflect changes in our practices, technology, legal requirements, or other factors. When we make material changes:</p>
+                <ul>
+                    <li>We will update the "Effective Date" at the top of this policy</li>
+                    <li>We will notify you via in-app notification or email for significant changes</li>
+                    <li>We will provide a summary of key changes when appropriate</li>
+                </ul>
+                <p>We encourage you to review this Privacy Policy periodically to stay informed about how we protect your information. Your continued use of EpicFiner after any changes indicates your acceptance of the updated policy.</p>
+            </div>
+        </section>
+
+        <!-- Section 10: Contact -->
+        <section class="section" id="contact">
+            <div class="section-card">
+                <h2><span class="section-number">10</span> Contact Us</h2>
+                <p>If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please don't hesitate to reach out:</p>
+                
+                <div class="contact-card">
+                    <h3>Get in Touch</h3>
+                    <p>Our privacy team is here to help with any questions or concerns you may have.</p>
+                    <a href="mailto:privacy@epicfiner.com" class="contact-email">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        privacy@epicfiner.com
+                    </a>
+                </div>
+
+                <p style="margin-top: 24px;">For data protection inquiries in the European Union, you may also contact your local data protection authority.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-divider"></div>
+            <p>&copy; 2026 EpicFiner. All rights reserved.</p>
+            <p style="margin-top: 8px; font-size: 12px;">Version 1.0.0</p>
+        </footer>
+    </div>
+</body>
+</html>
+
